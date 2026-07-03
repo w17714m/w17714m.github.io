@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>William Cubillos — Ingeniero de Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9; --surface:#FFFFFF; --ink:#12151C; --muted:#5A6472;
+    --line:#E2E6EC; --accent:#2547E0; --accent-soft:#ECEFFE; --ok:#0F9D58;
+    --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-weight:500;font-size:.9rem;letter-spacing:.02em}
+  .brand b{color:var(--accent)}
+  .navlinks{display:flex;gap:28px;align-items:center}
+  .navlinks a{font-size:.9rem;color:var(--muted);transition:color .2s}
+  .navlinks a:hover{color:var(--ink)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:1.1rem}
+
+  /* HERO */
+  .hero{position:relative;padding:96px 0 72px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:32px 32px;opacity:.4;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 30% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 30% 0%,#000 20%,transparent 75%);z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(15,157,88,.15)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.05;letter-spacing:-.02em;max-width:16ch}
+  h1 .hl{color:var(--accent)}
+  .lead{margin-top:22px;font-size:1.12rem;color:var(--muted);max-width:54ch}
+  .spec{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink)}
+  .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:10px;transition:transform .15s,box-shadow .2s,background .2s;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,71,224,.28)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* SECTIONS */
+  section{padding:76px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .sec-head .num{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:1.7rem;letter-spacing:-.01em}
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
+  .about-grid p{font-size:1.06rem;color:#2b3038;margin-bottom:16px}
+  .focus{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .focus h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .focus li{list-style:none;padding:9px 0;border-top:1px solid var(--line);font-size:.94rem;display:flex;gap:10px;align-items:center}
+  .focus li:first-of-type{border-top:none}
+  .focus li::before{content:"→";color:var(--accent);font-family:var(--mono)}
+
+  /* STACK */
+  .stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .stack-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .stack-card h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.83rem;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 10px;color:#2b3038}
+
+  /* TIMELINE */
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:30px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+  .tl-role{font-family:var(--display);font-weight:600;font-size:1.12rem}
+  .tl-meta{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:3px 0 8px}
+  .tl-item p{color:#2b3038;font-size:.96rem;max-width:60ch;margin-bottom:10px}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .18s,box-shadow .2s;position:relative}
+  .proj:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(18,21,28,.08)}
+  .proj .k{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.06em}
+  .proj h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:8px 0 10px}
+  .proj p{color:#2b3038;font-size:.94rem;margin-bottom:14px}
+
+  /* CERTS */
+  .certs{display:flex;flex-direction:column;gap:2px}
+  .cert{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+  .cert:first-child{border-top:none}
+  .cert .t{font-weight:600}
+  .cert .o{color:var(--muted);font-size:.92rem}
+  .cert a{font-family:var(--mono);font-size:.72rem;color:var(--accent);margin-left:auto}
+  .cert a:hover{text-decoration:underline}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+  .contact-lead p{color:#2b3038;font-size:1.04rem;margin-bottom:22px;max-width:40ch}
+  .social a{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin-bottom:12px;font-weight:500;transition:border-color .2s,transform .15s}
+  .social a:hover{border-color:var(--accent);transform:translateX(3px)}
+  .social .mono{margin-left:auto}
+  .form-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .form-box iframe{width:100%;height:820px;border:0;border-radius:8px;display:block}
+  .form-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:480px;padding:30px;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted)}
+  .form-placeholder .mono{margin-bottom:10px;color:var(--accent)}
+  .form-placeholder code{font-family:var(--mono);font-size:.78rem;background:var(--bg);padding:2px 6px;border-radius:5px;color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
+  footer p{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:820px){
+    .about-grid,.stack-grid,.proj-grid,.contact-grid{grid-template-columns:1fr}
+    .navlinks{position:fixed;inset:64px 0 auto 0;background:var(--bg);flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);display:none}
+    .navlinks.open{display:flex}
+    .navlinks a{padding:12px 0;width:100%;border-top:1px solid var(--line)}
+    .menu-btn{display:block}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">W<b>_</b>Cubillos</div>
+    <div class="navlinks" id="nav">
+      <a href="#about">Sobre mí</a>
+      <a href="#stack">Stack</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow mono"><span class="dot"></span>Ingeniero de Software · Bogotá, Colombia · Remoto</span>
+    <h1>Construyo sistemas <span class="hl">distribuidos</span> que aguantan producción.</h1>
+    <p class="lead">Más de 10 años desarrollando plataformas full stack para banca y fintech: microservicios, seguridad digital, pagos e inteligencia artificial aplicada.</p>
+    <div class="spec">
+      <span class="chip">10+ años</span>
+      <span class="chip">Full Stack</span>
+      <span class="chip">Microservicios</span>
+      <span class="chip">Cloud / AWS</span>
+      <span class="chip">Java · TS · Python</span>
+      <span class="chip">IA / RAG</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-ghost" href="#contacto">Contacto</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="num">01</span><h2>Sobre mí</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>Soy ingeniero de software con más de una década construyendo soluciones de extremo a extremo, sobre todo en entornos bancarios donde la estabilidad, la seguridad y el rendimiento no son negociables.</p>
+        <p>Trabajo con soltura en backend, frontend e infraestructura, con un stack políglota (Java, TypeScript, Go, Python, C#). Me muevo entre microservicios, arquitecturas orientadas a eventos, la nube y, más recientemente, inteligencia artificial aplicada: recuperación semántica (RAG), OCR con modelos de lenguaje y visión por computadora.</p>
+        <p>Vengo de equipos ágiles con propiedad colectiva del código, así que me integro rápido y aporto en cualquier capa del sistema.</p>
+      </div>
+      <div class="focus">
+        <h3>Enfoque</h3>
+        <ul>
+          <li>Calidad y estabilidad en producción</li>
+          <li>Escalabilidad y rendimiento</li>
+          <li>Seguridad por diseño</li>
+          <li>Arquitectura limpia y desacoplada</li>
+          <li>Aprendizaje continuo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="num">02</span><h2>Stack técnico</h2></div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <h3>Backend</h3>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Quarkus</span><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">.NET Core</span><span class="tag">Go</span><span class="tag">Microservicios</span><span class="tag">APIs REST</span><span class="tag">gRPC</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Frontend</h3>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Micro-frontends</span><span class="tag">Module Federation</span><span class="tag">Web Components</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Cloud · DevOps · Mensajería</h3>
+        <div class="tags">
+          <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">CI/CD</span><span class="tag">Kafka</span><span class="tag">ActiveMQ</span><span class="tag">SonarQube</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>IA · Datos</h3>
+        <div class="tags">
+          <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">Búsqueda vectorial</span><span class="tag">Embeddings</span><span class="tag">PyTorch</span><span class="tag">OCR / LLMs</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="num">03</span><h2>Trayectoria</h2></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-role">Ingeniero de Software Senior / Full Stack</div>
+        <div class="tl-meta">Entidad del sector financiero · 2020 – Actualidad</div>
+        <p>Desarrollo de plataformas de seguridad digital, identidad, crédito y pagos sobre una arquitectura de más de 50 microservicios en la nube, multi-región y de alta disponibilidad. Trabajo transversal en backend, frontend, IA e infraestructura.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Node/NestJS</span><span class="tag">React</span><span class="tag">AWS</span><span class="tag">Kafka</span><span class="tag">IA / RAG</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Ingeniero de Software</div>
+        <div class="tl-meta">Compañía de software bancario · 2018 – 2020</div>
+        <p>Desarrollo de software para el sector bancario: servicios backend, integración entre sistemas, mensajería orientada a eventos y bases de datos relacionales.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">C# / .NET</span><span class="tag">Kafka</span><span class="tag">SQL Server</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Ingeniero de Desarrollo</div>
+        <div class="tl-meta">Consultora de software · 2016 – 2018</div>
+        <p>Análisis y desarrollo de aplicaciones web y cliente-servidor a partir de los requerimientos del cliente, con modelado y administración de bases de datos.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">C# / .NET</span><span class="tag">SQL Server</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Ingeniero Senior de Desarrollo</div>
+        <div class="tl-meta">Empresa de servicios de TI · 2015 – 2016</div>
+        <p>Desarrollo de extremo a extremo de aplicaciones cliente-servidor y web, con diseño y optimización de bases de datos.</p>
+        <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">PHP</span><span class="tag">SQL Server</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="num">04</span><h2>Proyectos destacados</h2></div>
+    <div class="proj-grid">
+      <div class="proj">
+        <span class="k">// recuperación semántica</span>
+        <h3>Sistema RAG con base vectorial</h3>
+        <p>Diseño e implementación de un sistema de recuperación de información sobre una base de datos vectorial (LanceDB) con embeddings, para consultar la existencia de información por similitud, orquestado con LangChain y LangGraph.</p>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">LanceDB</span><span class="tag">Embeddings</span><span class="tag">Python</span></div>
+      </div>
+      <div class="proj">
+        <span class="k">// arquitectura frontend</span>
+        <h3>Migración a micro-frontends</h3>
+        <p>Evolución de una plataforma legacy en Angular hacia React con Module Federation, sin downtime y con despliegues independientes por equipo, sobre un design system compartido en Web Components.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Module Federation</span><span class="tag">TypeScript</span></div>
+      </div>
+      <div class="proj">
+        <span class="k">// rendimiento</span>
+        <h3>Optimización de consultas críticas</h3>
+        <p>Diagnóstico y resolución de un cuello de botella en PostgreSQL: análisis de planes de ejecución, índices, reescritura de consultas y caché, reduciendo un tiempo de respuesta de 40 s a 10 s.</p>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Optimización</span><span class="tag">Redis</span></div>
+      </div>
+      <div class="proj">
+        <span class="k">// identidad y seguridad</span>
+        <h3>Verificación de identidad (eKYC)</h3>
+        <p>Componentes de verificación digital con OCR inteligente sobre modelos de lenguaje multimodales y biometría facial (liveness), integrando fuentes oficiales para validar documentos en tiempo real.</p>
+        <div class="tags"><span class="tag">GenAI / LLM</span><span class="tag">OCR</span><span class="tag">Biometría</span><span class="tag">AWS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificaciones">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="num">05</span><h2>Certificaciones</h2></div>
+    <div class="certs">
+      <div class="cert"><span class="t">Architecting Solutions on AWS</span><span class="o">Amazon Web Services · 2023</span><a href="https://coursera.org/verify/XHR2BR8THXLB" target="_blank" rel="noopener">verificar ↗</a></div>
+      <div class="cert"><span class="t">Exam Prep: AWS Solutions Architect – Associate</span><span class="o">Amazon Web Services · 2023</span><a href="https://coursera.org/verify/GF7TNRY3GYW2" target="_blank" rel="noopener">verificar ↗</a></div>
+      <div class="cert"><span class="t">Natural Language Processing (Especialización)</span><span class="o">DeepLearning.AI · 2025</span><a href="https://coursera.org/verify/WMTB0CENBSIE" target="_blank" rel="noopener">verificar ↗</a></div>
+      <div class="cert"><span class="t">Supervised Machine Learning</span><span class="o">DeepLearning.AI / Stanford · 2026</span><a href="https://coursera.org/verify/YF7N4CSP14HC" target="_blank" rel="noopener">verificar ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="num">06</span><h2>Contacto</h2></div>
+    <div class="contact-grid">
+      <div class="contact-lead">
+        <p>¿Una vacante o un proyecto? Déjame un mensaje en el formulario y te respondo. También puedes encontrarme aquí:</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/w17714m-t3ch" target="_blank" rel="noopener">LinkedIn <span class="mono">/in/w17714m-t3ch</span></a>
+          <a href="https://github.com/w17714m" target="_blank" rel="noopener">GitHub <span class="mono">/w17714m</span></a>
+        </div>
+      </div>
+      <div class="form-box">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe_pivNxSiJYLuN9J9Ykic9O1Ro1e-HB7W90lpn3M_pzdAk9A/viewform?embedded=true" loading="lazy" title="Formulario de contacto">Cargando el formulario…</iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p>© <span id="year"></span> William Cubillos · Ingeniero de Software · Bogotá, Colombia</p></div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){nav.classList.toggle('open')});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
